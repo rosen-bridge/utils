@@ -29,7 +29,7 @@
   },
   "dependencies": {
     "@rosen-bridge/json-bigint": "^1.1.0",
-    "config": "^3.3.10",
+    "config": "^3.3.12",
     "js-yaml": "^4.1.0",
     "ora": "^8.0.1",
     "yargs": "^17.7.2"
@@ -42,7 +42,7 @@
     "uuid": "^11.1.0"
   },
   "engines": {
-    "node": ">=22.18.0",
-    "npm": "11.6.2"
+    "node": "^24.22.3",
+    "npm": "^11.19.1"
   }
 }
