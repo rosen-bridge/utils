@@ -270,6 +270,170 @@ export const txUtxos = {
       },
     ],
   },
+  nulldataLockVersion: {
+    vout: [
+      // Data output 0: chunk 0 at value 0.001 (1000 dollarydoos)
+      {
+        value: 0.001,
+        n: 0,
+        address: {
+          version: 0,
+          hash: dataChunk0,
+          string:
+            'hs1qqqqqqqqqq0pdypgslz72mqqyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq3v2yzd',
+        },
+        covenant: {
+          type: 0,
+          action: '',
+          items: [],
+        },
+      },
+      // Data output 1: chunk 1 at value 0.001001 (1001 dollarydoos)
+      {
+        value: 0.001001,
+        n: 1,
+        address: {
+          version: 0,
+          hash: dataChunk1,
+          string:
+            'hs1qqgqqq7gzvh5gw6gvqq5gvqq5gvqq5gvqq5gvqq5gvqq5gvqq5gvqq5gq0tymtt',
+        },
+        covenant: {
+          type: 0,
+          action: '',
+          items: [],
+        },
+      },
+      // Data output 2: chunk 2 at value 0.001002 (1002 dollarydoos)
+      {
+        value: 0.001002,
+        n: 2,
+        address: {
+          version: 0,
+          hash: dataChunk2,
+          string:
+            'hs1qqepqz7p9qqvq9qqvq9qqvq9qqvq9qqvq9qqvq9qqvq9qqvq9qqvq9qq0mh80w',
+        },
+        covenant: {
+          type: 0,
+          action: '',
+          items: [],
+        },
+      },
+      // Lock output
+      {
+        value: 0.1,
+        n: 3,
+        address: {
+          version: 31,
+          hash: lockAddressHash,
+          string: lockAddress,
+        },
+        covenant: {
+          type: 0,
+          action: '',
+          items: [],
+        },
+      },
+      // Change output
+      {
+        value: 0.05,
+        n: 4,
+        address: {
+          version: 0,
+          hash: 'abcdef0123456789abcdef0123456789abcdef01',
+          string: 'hs1q5cd7v36rvmt9pmcn9zznuaqfd70j2c303y50ve',
+        },
+        covenant: {
+          type: 0,
+          action: '',
+          items: [],
+        },
+      },
+    ],
+  },
+  unknownLockVersion: {
+    vout: [
+      // Data output 0: chunk 0 at value 0.001 (1000 dollarydoos)
+      {
+        value: 0.001,
+        n: 0,
+        address: {
+          version: 0,
+          hash: dataChunk0,
+          string:
+            'hs1qqqqqqqqqq0pdypgslz72mqqyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq3v2yzd',
+        },
+        covenant: {
+          type: 0,
+          action: '',
+          items: [],
+        },
+      },
+      // Data output 1: chunk 1 at value 0.001001 (1001 dollarydoos)
+      {
+        value: 0.001001,
+        n: 1,
+        address: {
+          version: 0,
+          hash: dataChunk1,
+          string:
+            'hs1qqgqqq7gzvh5gw6gvqq5gvqq5gvqq5gvqq5gvqq5gvqq5gvqq5gvqq5gq0tymtt',
+        },
+        covenant: {
+          type: 0,
+          action: '',
+          items: [],
+        },
+      },
+      // Data output 2: chunk 2 at value 0.001002 (1002 dollarydoos)
+      {
+        value: 0.001002,
+        n: 2,
+        address: {
+          version: 0,
+          hash: dataChunk2,
+          string:
+            'hs1qqepqz7p9qqvq9qqvq9qqvq9qqvq9qqvq9qqvq9qqvq9qqvq9qqvq9qq0mh80w',
+        },
+        covenant: {
+          type: 0,
+          action: '',
+          items: [],
+        },
+      },
+      // Lock output
+      {
+        value: 0.1,
+        n: 3,
+        address: {
+          version: 1,
+          hash: lockAddressHash,
+          string: lockAddress,
+        },
+        covenant: {
+          type: 0,
+          action: '',
+          items: [],
+        },
+      },
+      // Change output
+      {
+        value: 0.05,
+        n: 4,
+        address: {
+          version: 0,
+          hash: 'abcdef0123456789abcdef0123456789abcdef01',
+          string: 'hs1q5cd7v36rvmt9pmcn9zznuaqfd70j2c303y50ve',
+        },
+        covenant: {
+          type: 0,
+          action: '',
+          items: [],
+        },
+      },
+    ],
+  },
   unorderedTx: {
     vout: [
       // Data output 1: chunk 1 at value 0.001001 (1001 dollarydoos, out of order)
@@ -378,6 +542,14 @@ export const txs = {
   invalidLockCovenant: {
     ...baseTx,
     ...txUtxos.invalidLockCovenant,
+  },
+  nulldataLockVersion: {
+    ...baseTx,
+    ...txUtxos.nulldataLockVersion,
+  },
+  unknownLockVersion: {
+    ...baseTx,
+    ...txUtxos.unknownLockVersion,
   },
   unorderedTx: {
     ...baseTx,
