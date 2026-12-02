@@ -177,6 +177,52 @@ describe('HandshakeRpcRosenExtractor', () => {
 
     /**
      * @target `HandshakeRpcRosenExtractor.get` should return undefined when
+     * lock output address version is 31 (nulldata)
+     * @dependencies
+     * @scenario
+     * - mock tx with lock output address version set to 31
+     * - run test
+     * - check returned value
+     * @expected
+     * - it should return undefined
+     */
+    it('should return undefined when lock output address version is 31 (nulldata)', () => {
+      const invalidTx = testData.txs.nulldataLockVersion;
+
+      const extractor = new HandshakeRpcRosenExtractor(
+        testData.lockAddress,
+        tokenMap,
+      );
+      const result = extractor.get(invalidTx);
+
+      expect(result).toBeUndefined();
+    });
+
+    /**
+     * @target `HandshakeRpcRosenExtractor.get` should return undefined when
+     * lock output address version is an unknown witness version
+     * @dependencies
+     * @scenario
+     * - mock tx with lock output address version set to an unknown witness version (1)
+     * - run test
+     * - check returned value
+     * @expected
+     * - it should return undefined
+     */
+    it('should return undefined when lock output address version is an unknown witness version', () => {
+      const invalidTx = testData.txs.unknownLockVersion;
+
+      const extractor = new HandshakeRpcRosenExtractor(
+        testData.lockAddress,
+        tokenMap,
+      );
+      const result = extractor.get(invalidTx);
+
+      expect(result).toBeUndefined();
+    });
+
+    /**
+     * @target `HandshakeRpcRosenExtractor.get` should return undefined when
      * token transformation is not possible
      * @dependencies
      * @scenario

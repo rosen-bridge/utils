@@ -50,6 +50,7 @@ export class HandshakeRpcRosenExtractor extends AbstractRosenDataExtractor<Hands
       const lockOutputIndex = outputs.findIndex(
         (output) =>
           output.address?.hash === this.lockAddressHash &&
+          Number(output.address.version) === 0 &&
           hasNoneCovenant(output),
       );
 
