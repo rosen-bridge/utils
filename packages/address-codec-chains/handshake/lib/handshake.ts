@@ -16,32 +16,34 @@ export const HANDSHAKE_NETWORK = {
   wif: -1,
 };
 
+const isV0WitnessScript = (script: Buffer): boolean =>
+  script[0] === 0x00 &&
+  (script.length === 22 || script.length === 34) &&
+  script[1] === script.length - 2;
+
 /**
  * encodes address of Handshake chain to hex string
- *  throws error if encoded address length is more than 60 bytes
+ *  throws error if address is not a version 0 witness program
  * @param address
  */
 export const encodeHandshakeAddress = (address: string): string => {
-  const encoded = bitcoinLib.address
-    .toOutputScript(address, HANDSHAKE_NETWORK)
-    .toString('hex');
-  if (encoded.length > 60 * 2)
+  const script = bitcoinLib.address.toOutputScript(address, HANDSHAKE_NETWORK);
+  if (!isV0WitnessScript(script))
     throw new UnsupportedAddressError(HANDSHAKE_CHAIN, address);
-  return encoded;
+  return script.toString('hex');
 };
 
 /**
  * decodes address of Handshake chain
- *  throws error if encoded address length is more than 60 bytes
+ *  throws error if encoded address is not a version 0 witness program
  * @param address
  */
 export const decodeHandshakeAddress = (encodedAddress: string): string => {
-  if (encodedAddress.length > 60 * 2)
+  // Buffer.from stops at the first character that is not hex
+  const script = Buffer.from(encodedAddress, 'hex');
+  if (script.length * 2 !== encodedAddress.length || !isV0WitnessScript(script))
     throw new UnsupportedAddressError(HANDSHAKE_CHAIN, encodedAddress);
-  return bitcoinLib.address.fromOutputScript(
-    Buffer.from(encodedAddress, 'hex'),
-    HANDSHAKE_NETWORK,
-  );
+  return bitcoinLib.address.fromOutputScript(script, HANDSHAKE_NETWORK);
 };
 
 /**
@@ -49,5 +51,5 @@ export const decodeHandshakeAddress = (encodedAddress: string): string => {
  * @param address
  */
 export const validateHandshakeAddress = (address: string): void => {
-  bitcoinLib.address.toOutputScript(address, HANDSHAKE_NETWORK);
+  encodeHandshakeAddress(address);
 };
