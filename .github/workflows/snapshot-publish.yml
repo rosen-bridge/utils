@@ -25,6 +25,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
+          node-version: ${{ github.event.repository.custom_properties.node_version }}
           node-version-file: .nvmrc
           registry-url: 'https://registry.npmjs.org'
 
