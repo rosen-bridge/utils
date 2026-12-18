@@ -28,4 +28,18 @@ export { BitcoinRunesRosenExtractor } from './getRosenData/bitcoin-runes/bitcoin
 export { BitcoinRunesRpcRosenExtractor } from './getRosenData/bitcoin-runes/bitcoinRunesRpcRosenExtractor';
 export { HandshakeRosenExtractor } from './getRosenData/handshake/handshakeRosenExtractor';
 export { HandshakeRpcRosenExtractor } from './getRosenData/handshake/handshakeRpcRosenExtractor';
+export { DecredRosenExtractor } from './getRosenData/decred/decredRosenExtractor';
+export { DecredRpcRosenExtractor } from './getRosenData/decred/decredRpcRosenExtractor';
+export { DecredDcrdataRosenExtractor } from './getRosenData/decred/decredDcrdataRosenExtractor';
+export type {
+  DecredTx,
+  DecredTxInput,
+  DecredTxOutput,
+  DecredRpcTransaction,
+  DecredRpcTxInput,
+  DecredRpcTxOutput,
+  DecredRpcScriptPubKey,
+  DecredDcrdataTransaction,
+  DecredDcrdataBlockId,
+} from './getRosenData/decred/types';
 export { parseRosenData } from './utils';
