@@ -9,6 +9,7 @@
     { "path": "../address-codec-chains/bitcoin" },
     { "path": "../address-codec-chains/bitcoin-runes" },
     { "path": "../address-codec-chains/cardano" },
+    { "path": "../address-codec-chains/decred" },
     { "path": "../address-codec-chains/doge" },
     { "path": "../address-codec-chains/ergo" },
     { "path": "../address-codec-chains/evm" },

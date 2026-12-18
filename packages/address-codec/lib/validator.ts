@@ -11,6 +11,10 @@ import {
   validateCardanoAddress,
 } from '@rosen-bridge/address-codec-cardano';
 import {
+  DECRED_CHAIN,
+  validateDecredAddress,
+} from '@rosen-bridge/address-codec-decred';
+import {
   DOGE_CHAIN,
   validateDogeAddress,
 } from '@rosen-bridge/address-codec-doge';
@@ -42,6 +46,7 @@ export const chainValidators: Record<string, (address: string) => void> = {
   [BITCOIN_RUNES_CHAIN]: validateBitcoinRunesAddress,
   [FIRO_CHAIN]: validateFiroAddress,
   [HANDSHAKE_CHAIN]: validateHandshakeAddress,
+  [DECRED_CHAIN]: validateDecredAddress,
 };
 
 /**
@@ -50,7 +55,9 @@ export const chainValidators: Record<string, (address: string) => void> = {
  * @param address
  */
 export const validateAddress = (chain: string, address: string): void => {
-  const validator = chainValidators[chain];
+  const validator = Object.prototype.hasOwnProperty.call(chainValidators, chain)
+    ? chainValidators[chain]
+    : undefined;
   if (validator) validator(address);
   else throw new UnsupportedChainError(chain);
 };

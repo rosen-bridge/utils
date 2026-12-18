@@ -30,6 +30,7 @@
     "@rosen-bridge/address-codec-bitcoin": "^0.1.0",
     "@rosen-bridge/address-codec-bitcoin-runes": "^0.1.0",
     "@rosen-bridge/address-codec-cardano": "^0.1.0",
+    "@rosen-bridge/address-codec-decred": "^0.0.0",
     "@rosen-bridge/address-codec-doge": "^0.1.0",
     "@rosen-bridge/address-codec-ergo": "^0.1.0",
     "@rosen-bridge/address-codec-evm": "^0.1.0",

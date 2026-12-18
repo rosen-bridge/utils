@@ -11,6 +11,10 @@ import {
   encodeCardanoAddress,
 } from '@rosen-bridge/address-codec-cardano';
 import {
+  DECRED_CHAIN,
+  encodeDecredAddress,
+} from '@rosen-bridge/address-codec-decred';
+import {
   DOGE_CHAIN,
   encodeDogeAddress,
 } from '@rosen-bridge/address-codec-doge';
@@ -42,6 +46,7 @@ export const chainEncoders: Record<string, (address: string) => string> = {
   [BITCOIN_RUNES_CHAIN]: encodeBitcoinRunesAddress,
   [FIRO_CHAIN]: encodeFiroAddress,
   [HANDSHAKE_CHAIN]: encodeHandshakeAddress,
+  [DECRED_CHAIN]: encodeDecredAddress,
 };
 
 /**
@@ -50,7 +55,9 @@ export const chainEncoders: Record<string, (address: string) => string> = {
  * @param address
  */
 export const encodeAddress = (chain: string, address: string): string => {
-  const encoder = chainEncoders[chain];
+  const encoder = Object.prototype.hasOwnProperty.call(chainEncoders, chain)
+    ? chainEncoders[chain]
+    : undefined;
   if (encoder) return encoder(address);
   throw new UnsupportedChainError(chain);
 };
